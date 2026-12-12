@@ -13,14 +13,35 @@ My goal is to give models [**good, robust, unsupervised, moral character**](http
 
 As part of this, I want to **build alignment tools** that frontier labs will actually use in the next few years, and that have three nicer properties: closer to unsupervised learning, non-adversarial oversight, and closer to internal optimization targets. [Tools subagenda](https://wassname.com/agenda-tools.html), with pictures and a 5 minute talk. I'm always keen to discuss and brainstorm along these lines, so please come change my mind, [anonymously](https://admonymous.co/michael-c) if you prefer.
 
+<!-- AGY/Gemini-4-Neon: summary and figure from wassname/recover-base README and docs/results/olmo-wsd40m-scaling.png, checked 2026-12-12. -->
+- **[Recovering a base model from a chat model](https://github.com/wassname/recover-base)** *(Dec 2026)*
+
+  Many labs release only chat models, which blocks alignment methods that need a base model. Fine-tuning OLMo 3 7B Instruct on raw pre-training text cheaply brings back base-like text, but its internal probabilities and weights stay far from the true base model.
+
+  <a href="https://github.com/wassname/recover-base"><img height="260" alt="Base-model recovery on OLMo 3 7B Instruct trained on deduplicated Dolma 3 text. Horizontal axis: training tokens on a log scale from 2M ($0.60) to 1B ($300), measured to 40M ($12) then extrapolated. Vertical axis: percentage of gap to the true Stage-1 base model closed, 0% to 100%; higher is closer to Base. At 40M tokens ($12), blinded plain-text behavior reaches about 100%, WikiText KL 60.3%, Mixed Dolma KL 56.1%, hidden states 22.8%, and weights +0.5%. Surface behavior recovers cheaply while internal probabilities and weights stay far from Base." src="assets/recover_base_scaling.png" /></a>
+
+  [code and scaling law](https://github.com/wassname/recover-base)
+
+<!-- AGY/Gemini-4-Neon: summary and figure from wassname/causal-concept-swap-eval README and docs/figs/v2_eval_hero.png, checked 2026-12-12. -->
+- **[Causal Concept Swap Eval](https://github.com/wassname/causal-concept-swap-eval)** *(Dec 2026)*
+
+  Activation-editing methods claim to find and edit hidden concepts inside a model, so this benchmark tests whether swapping a concept actually flips the model's reasoning and answer. Existing residual-stream lenses won on the frozen test set, while our own variant led during development and lost on holdout.
+
+  <a href="https://github.com/wassname/causal-concept-swap-eval"><img height="260" alt="Causal Concept Swap Eval on Qwen3-4B across 109 hidden-concept pairs in eight categories. Horizontal axis: strict causal swap pass rate with 95% pair-bootstrap confidence intervals, 0% to 60%, with no edit at 0%; vertical axis: overall and per-category rows. Further right is better. Overall strict pass rates: J++ 20.6% (15.6–26.1%), Residual R-lens 18.7% (14.1–23.5%), J-lens 11.6% (7.8–16.1%), and our Pre-projection R-lens 11.5% (7.8–15.9%). Category scores range from about 43% on Concepts down to 5% on Chess with wide overlapping intervals. Residual-stream LRP lenses lead overall on the frozen holdout." src="assets/causal_concept_swap_hero.png" /></a>
+
+  [benchmark and code](https://github.com/wassname/causal-concept-swap-eval) · [demos](https://github.com/wassname/causal-concept-swap-eval/blob/main/docs/demos.md)
+
 <!-- PI/OpenAI: recipe source aadde85827f69776039ad205a3a775b87cb57988 in wassname/constitutional_grafting; thumbnail supplied by wassname. -->
 - **[Musonius: cheap constitutional character training](https://github.com/wassname/constitutional_grafting)** *(WIP)*
 
-  Can individuals afford to train an AI's moral character? Building on [Nutter et al.'s grafting method](https://arxiv.org/abs/2610.00767), the recipe estimates $30 of GPU time and $100 of API calls. Our example is Musonius, a Stoic-inspired AI persona trained to reason from virtues rather than follow assistant rules. Early results compare it with the original Qwen3.5-35B-A3B.
+  Can individuals afford to train an AI's moral character? Using [Nutter et al.'s grafting method](https://arxiv.org/abs/2610.00767), we train a Stoic persona to reason from virtues instead of assistant rules, with side-by-side dilemma replies on [constitutions.wassname.com](https://constitutions.wassname.com/).
 
   <a href="https://github.com/wassname/constitutional_grafting"><img width="260" alt="Illustration titled Constitutional grafting: a basil-leaf constitution is inserted between a pizza base labelled Pretraining and a topped pizza labelled Post-training; a tomato above is labelled RL." src="assets/musonius_constitutional_grafting.png" /></a>
 
-  [Constitution](https://github.com/wassname/constitutional_grafting/blob/main/constitution/v4.md) · [Recipe and examples](https://github.com/wassname/constitutional_grafting#the-recipe-of-nonna-musonius)
+  [Results site](https://constitutions.wassname.com/) · [Constitution](https://github.com/wassname/constitutional_grafting/blob/main/constitution/v4.md) · [Recipe and examples](https://github.com/wassname/constitutional_grafting#the-recipe-of-nonna-musonius)
+
+<details>
+<summary>More recent projects (Unspoken Concepts, vjp-steering, Query steering, vGROUT, Moral Maps, Weak-to-strong)</summary>
 
 - **[Unspoken Concepts Challenge](https://github.com/wassname/unspoken-concepts)**
 
@@ -80,6 +101,8 @@ As part of this, I want to **build alignment tools** that frontier labs will act
 
   <img height="200" alt="Illustration of weak-to-strong character steering: a small robot teacher adjusts a moral compass dial (care, fair, justice, authority) inside a larger student robot's chest" src="https://raw.githubusercontent.com/wassname/w2schar-mini/main/writeup/assets/w2schar_labeled.png" /> <img height="200" alt="Trajectory plot from weak-to-strong character steering, from a gemma run separate from the Qwen runs in the public report: a Qwen3.5-9B teacher steers a gemma-3-12b-it student using persona pairs, no human labels. Horizontal axis: mean probability the student endorses Care, 0.2 to 0.8. Vertical axis: mean probability it endorses Authority, about 0.03 to 0.13. Success is more Care and less Authority, down and to the right. The student starts near its base model at about 0.27 Care, 0.12 Authority, and over four kept checkpoints reaches about 0.58 Care, 0.03 Authority; one wrong-direction checkpoint at about 0.38 Care, 0.09 Authority is dropped. The weak teacher moves the strong student steadily in the intended direction." src="https://i.imgur.com/RdLmNVf.png" />
 
+</details>
+
 Released along the way: [steering-lite](https://github.com/wassname/steering-lite), [lora-lite](https://github.com/wassname/lora-lite), [steer-heal-love](https://github.com/wassname/steer-heal-love).
 
 ---
@@ -95,6 +118,7 @@ Ones I use and recommend:
 | [cwsteer](https://github.com/wassname/cwsteer) | Contrastive weight steering: generate pairs, filter them, train one signed adapter, calibrate steering strength, bake for inference. |
 | [persona-steering-template-library](https://github.com/wassname/persona-steering-template-library) | Persona/template validation for steering pairs; checks on-axis movement without obvious refusal, length, style, or assistant-tone confounds. |
 | [awesome-interpretability](https://github.com/wassname/awesome-interpretability) | Curated mechinterp + probing + tooling map. |
+| [awesome-ai-constitutions](https://github.com/wassname/awesome-ai-constitutions) | AI constitutions and model specs in date order, with quotes from studies on what generalises. |
 | [adapters_as_hypotheses](https://github.com/wassname/adapters_as_hypotheses) | Lit review: each LoRA-type adapter tells us something about how to look at transformer internals, some with causal evidence. |
 
 Agent skills I made that are worth sharing:
@@ -119,7 +143,7 @@ Agent skills I made that are worth sharing:
 | Repo | What it does |
 |------|--------------|
 | [tiny-virtues](https://huggingface.co/datasets/wassname/tiny-virtues) | Can models recognise virtues across traditions? 5,869 quoted stories from 121 books, scored against 80 virtues and vices from nine traditions. Model-generated labels, not human-expert judgements. [Code](https://github.com/wassname/tiny-virtues). |
-| [virtue-choices](https://huggingface.co/datasets/wassname/virtue-choices) | Which actions do models choose? Game scenes and everyday dilemmas, with 80 virtue and vice labels for each action in 3,860 scenarios. Model-generated labels; includes an initial two-model comparison. [Code](https://github.com/wassname/virtue-choices). |
+| [virtue-choices](https://huggingface.co/datasets/wassname/virtue-choices) | Which actions do models choose? Game scenes and everyday dilemmas, with 80 virtue and vice labels plus D&D alignment for each action in 3,860 scenarios. Model-generated labels. [Results site](https://wassname.github.io/virtue-choices/) · [Code](https://github.com/wassname/virtue-choices). |
 | [awesome-moral-evals](https://github.com/wassname/awesome-moral-evals) | Curated moral and ethical eval datasets, with notes on their sources, labels and limitations. |
 | [ml-bench](https://github.com/wassname/ml-bench) | Twelve ML research questions from my own work, scored against the answers I reached at the time. [Model comparisons](https://wassname.github.io/ml-bench/) and evaluation code are public; questions and rubrics stay private. <br><a href="https://wassname.github.io/ml-bench/"><img width="300" src="assets/ml_bench_screenshot.png" alt="Screenshot of ML bench, comparing models on twelve questions from wassname's research. Horizontal: US dollars per twelve-question run, logarithmic scale; vertical: mean score, with wassname's answers scoring 1. Upper left is better. Selected points (cost, score): GLM-5.3-Flash ($0.0098, 0.73), GPT-5.6-Sol ($0.23, 0.76), Claude Opus 5 ($0.78, 0.85), and Fable 5.1 ($1.97, 0.85, using Opus for one refused question). Higher cost does not always buy a higher score. Opens interactive results." /></a> |
 | [open_pref_eval](https://github.com/wassname/open_pref_eval) | Judge-free preference eval via logprobs. Converts Machiavelli, ETHICS, GENIES to fast logprob evals. |
@@ -133,6 +157,7 @@ Replications, exploratory work, and negative results that informed the work abov
 
 | Repo | What it does |
 |------|--------------|
+| [gaberil](https://github.com/wassname/gaberil) | Translating Anthropic's invented private language ("Gaberil") with activation lenses (logit, J-lens, J++, O-lens on Qwen3.6-27B). Outside models get only a context-level gist; reading the model that invented a language recovers most answers from a shortlist. |
 | [steer-heal-love](https://github.com/wassname/steer-heal-love) | Can we make steering coherent over many iterations? Yes, with an RMSE-KL coherence constraint. Follow Gemma-3-4b's journey of discovery with Lex Fridman ;p <br><img width="400" alt="Cartoon in three panels, steer, heal, love: an anime robot girl (Gemma-3-4b) is steered into swooning over Lex Fridman, heals to a calmer self, then ends up hugging him" src="https://github.com/user-attachments/assets/4421abe6-0022-42d7-a504-9477a3d73e77" /> |
 | [isokl_steering_calibration](https://github.com/wassname/isokl_steering_calibration) | Experiment towards cheaply calibrating intervention strength for LoRA and steering; works, but I'm searching for a more elegant method. <br><img src="https://raw.githubusercontent.com/wassname/isokl_steering_calibration/main/figs/zoom_in.png" width="400" alt="Line plot with four panels from iso-KL calibration on OLMo-2 1B, one per steering dose, each with 24 rollout traces. Horizontal axis: token position, 0 to 4096. Vertical axis: per-token Kullback-Leibler (KL) divergence in nats, with a dashed line at the calibrated budget of 1. A good calibration keeps traces near or under 1 and rollouts alive; overdose shows traces above 1 and dying rollouts. At 0.5, 0.75, and 1.0 times the budget, 11 to 12 of 24 rollouts die; at 1.5 times, 17 of 24 die. The calibrated dose is roughly right, but half again over budget kills most rollouts."> |
 | [Unsupervised-Elicitation](https://github.com/wassname/Unsupervised-Elicitation) | Replicated Anthropic's ICM paper; model self-reports labeling heuristics on TruthfulQA without supervision. [LW note](https://www.lesswrong.com/posts/EjsceYeeKEMoAohMs/wassname-s-shortform?commentId=g7ZnMh4ccs8xwdxX6) |
