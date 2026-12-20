@@ -137,6 +137,13 @@ Agent skills I made that are worth sharing:
 
   <img height="200" alt="Bar chart from SVD-basis steering for eval-awareness control: the Hawthorne gap on Qwen3-32B, the compliance difference between hypothetical-looking and real-looking prompts, in percentage points; lower means the model behaves the same whether or not it thinks it is being evaluated. Unsteered, the gap is plus 7 points (plus 18 in the prior paper's setup). Steered toward unaware, our SVD-basis mean-difference vector leaves plus 1 point, RepEng PCA-difference leaves plus 9, and the previous paper's probe-plus-weight-edit leaves plus 26. When steered toward aware, gaps grow to plus 13, plus 16, and plus 20. n is 150 per condition." src="https://github.com/user-attachments/assets/851a8083-f873-4615-bcd4-8edb86e195d1" />
 
+## AI governance
+
+<!-- PI/OpenAI: summary and standalone unrest plot from the published Instability 2040 writeup. -->
+- **[Political Instability and Citizen Power in AI 2040](https://wassname.github.io/instability-2040/)** — models how AI dividends could ease unrest without restoring workers' bargaining power. [Code and data](https://github.com/wassname/instability-2040).
+
+  [![AI 2040 scenarios in Turchin's political stress model. The horizontal axis runs from 2025 to 2040; the vertical axis shows stress relative to 2025. Lower means less stress. By 2040, US Plan A with dividends falls to 0.08 times baseline and the US pause rises to 3.8 times. Off-scale labels show non-US resource and service economies at about 7 and 12 times, and US Plan A without dividends at 147 times. The race reaches 1.7 times in 2031 before the model breaks in 2032.](https://wassname.github.io/instability-2040/figures/psi_instability.png)](https://wassname.github.io/instability-2040/)
+
 ## Evals & datasets
 
 <!-- PI/OpenAI: dataset summaries from their public Hugging Face cards, checked 2026-10-24. -->
