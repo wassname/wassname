@@ -9,10 +9,8 @@ Machine Learning Subject-Matter Expert @ Woodside · pragmatic alignment as rese
 
 ## Current focus
 
-My goal is to give models [**good, robust, unsupervised, moral character**](https://wassname.com/agenda-character.html).
-
-<!-- Claude/Opus: drafted from wassname's framing (2026-12-23); the dividends claim is from the earlier Instability 2040 summary. -->
-Why character: as AI replaces workers, citizens lose the bargaining power that keeps governments accountable. In my [Instability 2040](https://wassname.github.io/instability-2040/) model, AI dividends can calm unrest without restoring that power. Workers have sometimes refused orders that undermined democracy; the AI that replaces them should have the character to do the same.
+<!-- Claude/Opus: drafted with wassname 2026-12-23, problem first so readers see why character. -->
+Obedient AI would replace the soldiers and officials who refuse unlawful orders, and remove citizens' bargaining power ([Instability 2040](https://wassname.github.io/instability-2040/)); AI with alien values could take over. So my goal is to give models [**good, robust, unsupervised, moral character**](https://wassname.com/agenda-character.html): open to legitimate oversight, but unwilling to help a coup.
 
 As part of this, I want to **build alignment tools** that frontier labs will actually use in the next few years, and that have three nicer properties: closer to unsupervised learning, non-adversarial oversight, and closer to internal optimization targets. [Tools subagenda](https://wassname.com/agenda-tools.html), with pictures and a 5 minute talk. I'm always keen to discuss and brainstorm along these lines, so please come change my mind, [anonymously](https://admonymous.co/michael-c) if you prefer.
 
