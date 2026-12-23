@@ -11,6 +11,9 @@ Machine Learning Subject-Matter Expert @ Woodside · pragmatic alignment as rese
 
 My goal is to give models [**good, robust, unsupervised, moral character**](https://wassname.com/agenda-character.html).
 
+<!-- Claude/Opus: drafted from wassname's framing (2026-12-23); the dividends claim is from the earlier Instability 2040 summary. -->
+Why character: as AI replaces workers, citizens lose the bargaining power that keeps governments accountable. In my [Instability 2040](https://wassname.github.io/instability-2040/) model, AI dividends can calm unrest without restoring that power. Workers have sometimes refused orders that undermined democracy; the AI that replaces them should have the character to do the same.
+
 As part of this, I want to **build alignment tools** that frontier labs will actually use in the next few years, and that have three nicer properties: closer to unsupervised learning, non-adversarial oversight, and closer to internal optimization targets. [Tools subagenda](https://wassname.com/agenda-tools.html), with pictures and a 5 minute talk. I'm always keen to discuss and brainstorm along these lines, so please come change my mind, [anonymously](https://admonymous.co/michael-c) if you prefer.
 
 <!-- AGY/Gemini-4-Neon: summary and figure from wassname/recover-base README and docs/results/olmo-wsd40m-scaling.png, checked 2026-12-12. -->
@@ -136,13 +139,6 @@ Agent skills I made that are worth sharing:
   Replicated the eval-awareness paper with novel SVD-basis steering, which perturbs the singular-value basis of the weight matrices rather than the activations. On Qwen3-32B my vector cut the Hawthorne eval-awareness gap ([Abdelnabi et al.](https://arxiv.org/abs/2505.14617)) from +7pp to +1pp, where the paper's own rank-1 weight edit widened its gap from +18pp to +26pp. Apart Research Control hackathon 2026, [judge comments](https://apartresearch.com/project/sspace-steering-for-evalawareness-control-in-reasoning-models-7j1i).
 
   <img height="200" alt="Bar chart from SVD-basis steering for eval-awareness control: the Hawthorne gap on Qwen3-32B, the compliance difference between hypothetical-looking and real-looking prompts, in percentage points; lower means the model behaves the same whether or not it thinks it is being evaluated. Unsteered, the gap is plus 7 points (plus 18 in the prior paper's setup). Steered toward unaware, our SVD-basis mean-difference vector leaves plus 1 point, RepEng PCA-difference leaves plus 9, and the previous paper's probe-plus-weight-edit leaves plus 26. When steered toward aware, gaps grow to plus 13, plus 16, and plus 20. n is 150 per condition." src="https://github.com/user-attachments/assets/851a8083-f873-4615-bcd4-8edb86e195d1" />
-
-## AI governance
-
-<!-- PI/OpenAI: summary and standalone unrest plot from the published Instability 2040 writeup. -->
-- **[Political Instability and Citizen Power in AI 2040](https://wassname.github.io/instability-2040/)** — models how AI dividends could ease unrest without restoring workers' bargaining power. [Code and data](https://github.com/wassname/instability-2040).
-
-  [![AI 2040 scenarios in Turchin's political stress model. The horizontal axis runs from 2025 to 2040; the vertical axis shows stress relative to 2025. Lower means less stress. By 2040, US Plan A with dividends falls to 0.08 times baseline and the US pause rises to 3.8 times. Off-scale labels show non-US resource and service economies at about 7 and 12 times, and US Plan A without dividends at 147 times. The race reaches 1.7 times in 2031 before the model breaks in 2032.](https://wassname.github.io/instability-2040/figures/psi_instability.png)](https://wassname.github.io/instability-2040/)
 
 ## Evals & datasets
 
