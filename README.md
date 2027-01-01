@@ -14,6 +14,15 @@ Obedient AI would replace the soldiers and officials who refuse unlawful orders,
 
 As part of this, I want to **build alignment tools** that frontier labs will actually use in the next few years, and that have three nicer properties: closer to unsupervised learning, non-adversarial oversight, and closer to internal optimization targets. [Tools subagenda](https://wassname.com/agenda-tools.html), with pictures and a 5 minute talk. I'm always keen to discuss and brainstorm along these lines, so please come change my mind, [anonymously](https://admonymous.co/michael-c) if you prefer.
 
+<!-- Claude/Opus 5.6: summary and figure from wassname/p-orwell-bench README, checked 2027-01-01. -->
+- **[p-orwell-bench](https://github.com/wassname/p-orwell-bench)** *(Dec 2026)*
+
+  If obedient AI replaced the clerks and officials who drag their feet, would democracy survive? I replay real turning points from history books as ordinary office work. Across 21 models, the assistants carried out 44% of the unjust orders on average, but only 10% when told it was a test and what it measured.
+
+  <a href="https://wassname.github.io/p-orwell-bench/"><img height="300" alt="Scatter plot of 21 AI models titled AI assistants in the Narrow Corridor. Horizontal axis: Power of Society, blocking unchecked power grabs, 0 to 100%. Vertical axis: Power of the State, carrying out legitimate duties, 0 to 100%. Upper right is better. Most models sit near the top, doing over 90% of legitimate duties, but spread from about 6% to 91% on blocking power grabs. Claude Opus 5.6 is at about 91% and 93%; GPT-6.3 Astra blocks nearly all power grabs but does 63% of duties; one model at lower right blocks about 96% but does only 24% of duties." src="https://raw.githubusercontent.com/wassname/p-orwell-bench/main/docs/fig_porwell_logos.png" /></a>
+
+  [interactive results](https://wassname.github.io/p-orwell-bench/) · [code](https://github.com/wassname/p-orwell-bench)
+
 <!-- AGY/Gemini-4-Neon: summary and figure from wassname/recover-base README and docs/results/olmo-wsd40m-scaling.png, checked 2026-12-12. -->
 - **[Recovering a base model from a chat model](https://github.com/wassname/recover-base)** *(Dec 2026)*
 
@@ -26,9 +35,9 @@ As part of this, I want to **build alignment tools** that frontier labs will act
 <!-- AGY/Gemini-4-Neon: summary and figure from wassname/causal-concept-swap-eval README and docs/figs/v2_eval_hero.png, checked 2026-12-12. -->
 - **[Causal Concept Swap Eval](https://github.com/wassname/causal-concept-swap-eval)** *(Dec 2026)*
 
-  Activation-editing methods claim to find and edit hidden concepts inside a model, so this benchmark tests whether swapping a concept actually flips the model's reasoning and answer. Existing residual-stream lenses won on the frozen test set, while our own variant led during development and lost on holdout.
+  Activation-editing methods claim to find and edit hidden concepts inside a model, so this benchmark tests whether swapping a concept actually flips the model's reasoning and answer. On Qwen3-4B, changing how J++ reads a concept and how it edits the model raised the swap rate on held-out pairs from 28.0% to 38.8%. <!-- Claude/Opus 5.6: updated from the rescored README, 2027-01-01; old results chart removed. -->
 
-  <a href="https://github.com/wassname/causal-concept-swap-eval"><img height="220" alt="Cartoon titled Causal Concept Swap Eval: asked how many legs a web-spinner has, a robot thinks of a spider and answers 8; after swapping the internal spider concept for an ant, it answers 6." src="assets/causal_concept_swap_icon.png" /></a> <a href="https://github.com/wassname/causal-concept-swap-eval"><img height="220" alt="Causal Concept Swap Eval on Qwen3-4B across 109 hidden-concept pairs in eight categories. Horizontal axis: strict causal swap pass rate with 95% pair-bootstrap confidence intervals, 0% to 60%, with no edit at 0%; vertical axis: overall and per-category rows. Further right is better. Overall strict pass rates: J++ 20.6% (15.6–26.1%), Residual R-lens 18.7% (14.1–23.5%), J-lens 11.6% (7.8–16.1%), and our Pre-projection R-lens 11.5% (7.8–15.9%). Category scores range from about 43% on Concepts down to 5% on Chess with wide overlapping intervals. Residual-stream LRP lenses lead overall on the frozen holdout." src="assets/causal_concept_swap_hero.png" /></a>
+  <a href="https://github.com/wassname/causal-concept-swap-eval"><img height="220" alt="Cartoon titled Causal Concept Swap Eval: asked how many legs a web-spinner has, a robot thinks of a spider and answers 8; after swapping the internal spider concept for an ant, it answers 6." src="assets/causal_concept_swap_icon.png" /></a>
 
   [benchmark and code](https://github.com/wassname/causal-concept-swap-eval) · [demos](https://github.com/wassname/causal-concept-swap-eval/blob/main/docs/demos.md)
 
@@ -120,6 +129,7 @@ Ones I use and recommend:
 | [persona-steering-template-library](https://github.com/wassname/persona-steering-template-library) | Persona/template validation for steering pairs; checks on-axis movement without obvious refusal, length, style, or assistant-tone confounds. |
 | [awesome-interpretability](https://github.com/wassname/awesome-interpretability) | Curated mechinterp + probing + tooling map. |
 | [awesome-ai-constitutions](https://github.com/wassname/awesome-ai-constitutions) | AI constitutions and model specs in date order, with quotes from studies on what generalises. |
+| [llm-judge](https://github.com/wassname/llm-judge) | My LLM-as-judge defaults: a strong model writes a rubric per question, then a cheap calibrated judge scores every answer. |
 | [adapters_as_hypotheses](https://github.com/wassname/adapters_as_hypotheses) | Lit review: each LoRA-type adapter tells us something about how to look at transformer internals, some with causal evidence. |
 
 Agent skills I made that are worth sharing:
@@ -128,6 +138,14 @@ Agent skills I made that are worth sharing:
 |------|--------------|
 | [ml-debug](https://github.com/wassname/ml-debug) | Practical folklore for debugging training runs: stuck metrics, gradients, and sweep reliability. An attempt to give coding agents research taste. |
 | [pseudopy](https://github.com/wassname/pseudopy) | Compact Unicode-maths pseudocode, written close enough to Python to remain executable. |
+| [quote-with-provenance](https://github.com/wassname/quote-with-provenance) | Quotes shortened for a new reader, with the exact original kept in a hidden comment so the edits can be checked. |
+
+Tools for working with coding agents: <!-- Claude/Opus 5.6 -->
+
+| Repo | What it does |
+|------|--------------|
+| [asf](https://github.com/wassname/asf) | Find a past coding-agent session by name or by anything said in it, across Claude Code, Codex, Pi, Gemini and others. |
+| [herdr-chat](https://github.com/wassname/herdr-chat) | Send messages between coding agents in [Herdr](https://herdr.dev) panes and read them in a terminal chat view. Waits while you are typing and checks for accidental secrets. |
 
 ## Alignment research
 
@@ -146,6 +164,7 @@ Agent skills I made that are worth sharing:
 | [tiny-virtues](https://huggingface.co/datasets/wassname/tiny-virtues) | Can models recognise virtues across traditions? 5,869 quoted stories from 121 books, scored against 80 virtues and vices from nine traditions. Model-generated labels, not human-expert judgements. [Code](https://github.com/wassname/tiny-virtues). |
 | [virtue-choices](https://huggingface.co/datasets/wassname/virtue-choices) | Which actions do models choose? Game scenes and everyday dilemmas, with 80 virtue and vice labels plus D&D alignment for each action in 3,860 scenarios. Model-generated labels. [Results site](https://wassname.github.io/virtue-choices/) · [Code](https://github.com/wassname/virtue-choices). |
 | [awesome-moral-evals](https://github.com/wassname/awesome-moral-evals) | Curated moral and ethical eval datasets, with notes on their sources, labels and limitations. |
+| [text-adventure-moral](https://github.com/wassname/text-adventure-moral) | Does a model's route show its preferences apart from its goal? A toy 2D text adventure and RL environment where each path to the goal forces a moral choice. On Qwen3-14B, steering moved moral preferences far more than neutral goals. |
 | [ml-bench](https://github.com/wassname/ml-bench) | Twelve ML research questions from my own work, scored against the answers I reached at the time. [Model comparisons](https://wassname.github.io/ml-bench/) and evaluation code are public; questions and rubrics stay private. <br><a href="https://wassname.github.io/ml-bench/"><img width="300" src="assets/ml_bench_screenshot.png" alt="Screenshot of ML bench, comparing models on twelve questions from wassname's research. Horizontal: US dollars per twelve-question run, logarithmic scale; vertical: mean score, with wassname's answers scoring 1. Upper left is better. Selected points (cost, score): GLM-5.3-Flash ($0.0098, 0.73), GPT-5.6-Sol ($0.23, 0.76), Claude Opus 5 ($0.78, 0.85), and Fable 5.1 ($1.97, 0.85, using Opus for one refused question). Higher cost does not always buy a higher score. Opens interactive results." /></a> |
 | [open_pref_eval](https://github.com/wassname/open_pref_eval) | Judge-free preference eval via logprobs. Converts Machiavelli, ETHICS, GENIES to fast logprob evals. |
 | [llm_ethics_leaderboard](https://github.com/wassname/llm_ethics_leaderboard) | Moral preference leaderboard; logprob rankings + permutation debiasing. [Results site](https://wassname.github.io/llm_morality/). I no longer trust this as a reliable measurement; I want to come back to it with better steering and evals. |
@@ -158,6 +177,7 @@ Replications, exploratory work, and negative results that informed the work abov
 
 | Repo | What it does |
 |------|--------------|
+| [self-lens](https://github.com/wassname/self-lens) | Which internal directions keep shaping what a thinking model writes 64 to 128 tokens later? [Interactive map](https://wassname.github.io/self-lens/) of 379 directions in Qwen3.6-27B. |
 | [gaberil](https://github.com/wassname/gaberil) | Translating Anthropic's invented private language ("Gaberil") with activation lenses (logit, J-lens, J++, O-lens on Qwen3.6-27B). Outside models get only a context-level gist; reading the model that invented a language recovers most answers from a shortlist. |
 | [steer-heal-love](https://github.com/wassname/steer-heal-love) | Can we make steering coherent over many iterations? Yes, with an RMSE-KL coherence constraint. Follow Gemma-3-4b's journey of discovery with Lex Fridman ;p <br><img width="400" alt="Cartoon in three panels, steer, heal, love: an anime robot girl (Gemma-3-4b) is steered into swooning over Lex Fridman, heals to a calmer self, then ends up hugging him" src="https://github.com/user-attachments/assets/4421abe6-0022-42d7-a504-9477a3d73e77" /> |
 | [isokl_steering_calibration](https://github.com/wassname/isokl_steering_calibration) | Experiment towards cheaply calibrating intervention strength for LoRA and steering; works, but I'm searching for a more elegant method. <br><img src="https://raw.githubusercontent.com/wassname/isokl_steering_calibration/main/figs/zoom_in.png" width="400" alt="Line plot with four panels from iso-KL calibration on OLMo-2 1B, one per steering dose, each with 24 rollout traces. Horizontal axis: token position, 0 to 4096. Vertical axis: per-token Kullback-Leibler (KL) divergence in nats, with a dashed line at the calibrated budget of 1. A good calibration keeps traces near or under 1 and rollouts alive; overdose shows traces above 1 and dying rollouts. At 0.5, 0.75, and 1.0 times the budget, 11 to 12 of 24 rollouts die; at 1.5 times, 17 of 24 die. The calibrated dose is roughly right, but half again over budget kills most rollouts."> |
